@@ -195,10 +195,10 @@ const Products = {
 const COMBO_SIZES = ['2ml', '3ml', '5ml', '10ml'];
 
 // ─── Tamaños que la tienda NO ofrece por ahora ────────────────────────────────
-// 30 ml: sin frascos de 30 ml (2026-12-01). Los precios siguen guardados en el
-// panel; la tienda y las páginas de cada perfume simplemente no muestran ese
-// tamaño. Para volver a venderlo, quítalo de esta lista.
-const HIDDEN_SIZES = ['30ml'];
+// Para dejar de vender un tamaño sin borrar sus precios del panel, agrégalo
+// aquí (ej. ['30ml']): la tienda, el carrito y las páginas de cada perfume
+// dejan de mostrarlo. Vacía = se venden todos.
+const HIDDEN_SIZES = [];
 function hideUnavailableSizes(products) {
   (products || []).forEach(p => {
     if (!p || !p.sizes || !HIDDEN_SIZES.some(s => s in p.sizes)) return;

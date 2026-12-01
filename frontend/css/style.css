@@ -11346,7 +11346,7 @@ body[data-campaign="navidad"] .carousel-dots .dot.active { background: var(--xm-
 .gd-type p.gd-type-brands { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.06); font-size: .76rem; color: var(--text3); }
 
 /* Tamaños de decant */
-.gd-sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.gd-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
 .gd-size { padding: 1rem .5rem; border-radius: 16px; border: 1px solid var(--border); background: var(--card); text-align: center; }
 .gd-size b { display: block; font-family: var(--font-serif); font-size: 1.35rem; color: var(--white); }
 .gd-size span { display: block; margin-top: .2rem; font-size: .74rem; color: var(--text2); }
@@ -11422,7 +11422,7 @@ body[data-campaign="navidad"] .carousel-dots .dot.active { background: var(--xm-
   .gd-card:has(> .gd-card-icon) { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: .9rem; padding: 1.1rem 1.05rem; }
   .gd-card:has(> .gd-card-icon) .gd-card-icon { grid-row: span 2; margin-bottom: 0; }
   .gd-card:has(> .gd-card-icon) h3 { margin: .55rem 0 .35rem; }
-  .gd-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gd-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
