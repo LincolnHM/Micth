@@ -17,6 +17,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Red lenta o caída — mostrar el catálogo local para que la tienda siga siendo usable
     _allProducts = Products.getAll();
   }
+  // Tamaños que no se venden por ahora (30 ml): fuera de la tienda y del
+  // carrito de quien ya lo tuviera guardado
+  hideUnavailableSizes(_allProducts);
+  if (Cart.items.some(i => !i.isCombo && HIDDEN_SIZES.includes(i.size))) {
+    Cart.items = Cart.items.filter(i => i.isCombo || !HIDDEN_SIZES.includes(i.size));
+    Cart.save();
+  }
   // Recién agregados a catalog.js que la base todavía no tiene: sin fecha de
   // alta, cuentan como nuevos desde hoy (isNewArrival). Solo si la base
   // respondió (si no, ningún perfume trae fecha y todos parecerían nuevos).

@@ -194,6 +194,21 @@ const Products = {
 
 const COMBO_SIZES = ['2ml', '3ml', '5ml', '10ml'];
 
+// ─── Tamaños que la tienda NO ofrece por ahora ────────────────────────────────
+// Para dejar de vender un tamaño sin borrar sus precios del panel, agrégalo
+// aquí (ej. ['30ml']): la tienda, el carrito y las páginas de cada perfume
+// dejan de mostrarlo. Vacía = se venden todos.
+const HIDDEN_SIZES = [];
+function hideUnavailableSizes(products) {
+  (products || []).forEach(p => {
+    if (!p || !p.sizes || !HIDDEN_SIZES.some(s => s in p.sizes)) return;
+    const sizes = { ...p.sizes };
+    HIDDEN_SIZES.forEach(s => { delete sizes[s]; });
+    p.sizes = sizes;
+  });
+  return products;
+}
+
 const Combos = {
   getAll() {
     try {
