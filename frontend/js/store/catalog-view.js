@@ -116,14 +116,60 @@ const Filter = {
 const Pagination = {
   currentPage:    1,
   ITEMS_PER_PAGE: 12,
+  // Con el catálogo agrupado por marca, dónde empieza cada página (índices);
+  // null = páginas fijas de 12
+  breaks:         null,
 
   reset()              { this.currentPage = 1; },
-  totalPages(total)    { return Math.ceil(total / this.ITEMS_PER_PAGE); },
+  totalPages(total)    { return this.breaks ? this.breaks.length : Math.ceil(total / this.ITEMS_PER_PAGE); },
   paginate(items)      {
+    if (this.breaks) {
+      const start = this.breaks[this.currentPage - 1] || 0;
+      const end   = this.breaks[this.currentPage] ?? items.length;
+      return items.slice(start, end);
+    }
     const start = (this.currentPage - 1) * this.ITEMS_PER_PAGE;
     return items.slice(start, start + this.ITEMS_PER_PAGE);
   }
 };
+
+// ─── Catálogo agrupado por marca ──────────────────────────────────────────────
+// En «Recomendados» los perfumes de una marca salen todos juntos (Dior, Dior,
+// Dior… y luego Valentino…), y las páginas se cortan en el cambio de marca:
+// una página lleva hasta 16 perfumes para no partir una marca en dos. Solo
+// una marca con más de 16 perfumes ocupa más de una página (en partes parejas).
+const BRAND_ALIASES = { 'armaf odyssey': 'armaf' };   // misma casa, otro nombre
+function brandKey(p) {
+  const k = String(p?.brand || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  return BRAND_ALIASES[k] || k;
+}
+function brandPageBreaks(items, max = 16, min = 8) {
+  const starts = [0];
+  let count = 0;
+  for (let i = 0; i < items.length;) {
+    const key = brandKey(items[i]);
+    let j = i;
+    while (j < items.length && brandKey(items[j]) === key) j++;
+    const size = j - i;
+    if (size <= max) {
+      // La marca no entra completa en esta página: empieza en la siguiente
+      if (count > 0 && count + size > max) { starts.push(i); count = 0; }
+      count += size;
+    } else {
+      // Marca con más de 16 (Lattafa, Armaf…). Si la página va casi vacía,
+      // empieza ahí y la llena; el resto va en páginas parejas (sin dejar un
+      // perfume suelto en la página siguiente).
+      let t = i;
+      if (count > 0 && count < min) { t = i + (max - count); starts.push(t); }
+      else if (count > 0) starts.push(i);
+      const rest = j - t, parts = Math.ceil(rest / max), per = Math.ceil(rest / parts);
+      for (let u = t + per; u < j; u += per) starts.push(u);
+      count = rest - per * (parts - 1);
+    }
+    i = j;
+  }
+  return starts;
+}
 
 function renderPagination(current, total) {
   const container = document.getElementById('paginationControls');
@@ -332,11 +378,33 @@ function renderProducts() {
     };
     secondary = (a, b) => score(b) - score(a);
   }
-  allFiltered.sort((a, b) => {
-    const aPurch = purch(a), bPurch = purch(b);
-    if (aPurch !== bPurch) return aPurch ? -1 : 1;
-    return secondary(a, b);
-  });
+  // «Recomendados» sin búsqueda: agrupado por marca (A→Z). Dentro de cada
+  // marca, primero los disponibles y luego por nombre; las marcas sin nada
+  // disponible van al final.
+  const byBrand = Sort.mode === 'relevance' && !Filter.search;
+  if (byBrand) {
+    const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+    const brandAvail = new Map();
+    allFiltered.forEach(p => { if (purch(p)) brandAvail.set(brandKey(p), true); });
+    allFiltered.sort((a, b) => {
+      const ka = brandKey(a), kb = brandKey(b);
+      if (ka !== kb) {
+        const aa = brandAvail.has(ka), ab = brandAvail.has(kb);
+        if (aa !== ab) return aa ? -1 : 1;
+        return coll.compare(ka, kb);
+      }
+      const aPurch = purch(a), bPurch = purch(b);
+      if (aPurch !== bPurch) return aPurch ? -1 : 1;
+      return coll.compare(a.name || '', b.name || '');
+    });
+  } else {
+    allFiltered.sort((a, b) => {
+      const aPurch = purch(a), bPurch = purch(b);
+      if (aPurch !== bPurch) return aPurch ? -1 : 1;
+      return secondary(a, b);
+    });
+  }
+  Pagination.breaks = byBrand ? brandPageBreaks(allFiltered) : null;
   const totalPages  = Pagination.totalPages(allFiltered.length);
 
   // Corregir página si excede el total
