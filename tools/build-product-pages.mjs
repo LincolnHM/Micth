@@ -178,6 +178,8 @@ if (!Array.isArray(products) || !products.length) bail('el catálogo vino vacío
 // Los que aún no llegan ("Próximamente") no tienen ficha de compra: sin página.
 // Mismo filtro que la tienda (init.js), así los slugs coinciden.
 products = products.filter(p => !ctx.isComingSoon(p));
+// Tamaños que la tienda no vende por ahora (HIDDEN_SIZES en data.js, ej. 30 ml)
+ctx.hideUnavailableSizes(products);
 
 const { byId: slugs } = ctx.MichtSlugs.buildProductSlugs(products);
 const purchasable = p => ctx.isDecantPurchasable(p);

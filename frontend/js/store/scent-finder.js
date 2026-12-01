@@ -402,7 +402,7 @@
 
     if (!allProducts.length && typeof CloudProducts !== 'undefined') {
       try {
-        allProducts = await CloudProducts.getAll();
+        allProducts = hideUnavailableSizes(await CloudProducts.getAll());
         if (allProducts.length) window._allProducts = allProducts;
       } catch (e) {
         console.error('[ScentFinder] Error cargando productos:', e);
