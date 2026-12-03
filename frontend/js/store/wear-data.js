@@ -79,7 +79,7 @@ const WEAR_DATA = {
   '9pm elixir':                  [[100, 45, 10, 95],  [30, 100], ['citas', 'fiestas', 'frio'],    "Cardamomo y nuez moscada con cuero, sobre labdano y vainilla: una versión más oscura e intensa del 9PM. Para noches frías, citas y fiestas."],
   '9pm rebel':                   [[55, 100, 95, 75],  [85, 100], ['salidas', 'fiestas', 'citas'], "Piña confitada y manzana verde sobre vainilla y caramelo: frutal, dulce y juvenil. Ideal con clima cálido o templado, sobre todo en salidas y fiestas."],
   '9pm pour femme':              [[80, 100, 55, 90],  [70, 100], ['citas', 'salidas', 'fiestas'], "Frutos rojos con jazmín, rosa y peonía sobre vainilla: femenino y seductor. Ideal para salidas y citas, de tarde o de noche."],
-  '9am':                         [[35, 100, 95, 65],  [100, 55], ['oficina', 'diario', 'deporte'], "Cítricos con lavanda y albahaca sobre cedro y almizcle: fresco, limpio y energizante. Ideal de día en primavera y verano."],
+  '9am':                         [[35, 100, 95, 65],  [100, 55], ['oficina', 'diario', 'deporte'], "Mandarina y cardamomo con lavanda, azahar y manzana verde sobre cedro y musgo: fresco, limpio y versátil. Ideal de día en primavera y verano."],
   '9am dive':                    [[30, 95, 100, 60],  [100, 55], ['diario', 'deporte', 'playa'],  "Fresco, acuático y frutal con menta: limpio y energizante. Perfecto para el calor, el día a día y después de hacer deporte."],
   '9am pour femme':              [[40, 100, 90, 60],  [100, 55], ['diario', 'oficina', 'salidas'], "Cítricos con rosa y peonía sobre almizcle blanco: fresco, limpio y femenino. Ideal de día en primavera y verano."],
   'his confession':              [[100, 55, 15, 95],  [35, 100], ['citas', 'eventos', 'frio'],    "Canela, lavanda y vainilla con un toque de iris: cálido, elegante y envolvente. Ideal para noches frescas, citas y eventos."],
@@ -150,7 +150,11 @@ const WEAR_DATA = {
   'mykonos dreamscape':          [[55, 100, 90, 80],  [100, 80], ['salidas', 'diario', 'citas'],  "Mango y ruibarbo con jengibre y un toque de praliné, alternativa a God of Fire: frutal, luminoso y llamativo. Ideal con clima cálido o templado."],
   'mykonos conquer':             [[95, 85, 45, 100],  [65, 100], ['citas', 'eventos', 'salidas'], "Cardamomo y jengibre con iris y azahar sobre ámbar: elegante, empolvado y cálido. Ideal con clima fresco, de tarde y de noche."],
   'mykonos reflection':          [[40, 100, 100, 65], [100, 60], ['oficina', 'diario', 'salidas'], "Pomelo, jengibre y mandarina sobre almizcle y ámbar, alternativa a LV Symphony: fresco y luminoso. Ideal de día en primavera y verano."],
-  'paladin':                     [[100, 55, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Vainilla y lavanda sobre vetiver, al estilo Born in Roma Intense: dulce, aromático y seductor. Para noches frescas, citas y fiestas."]
+  'paladin':                     [[100, 55, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Vainilla y lavanda sobre vetiver, al estilo Born in Roma Intense: dulce, aromático y seductor. Para noches frescas, citas y fiestas."],
+  'club de nuit iconic':         [[70, 100, 85, 95],  [100, 80], ['oficina', 'eventos', 'diario'], "Pomelo, limón y menta con jengibre sobre sándalo, incienso y ámbar, al estilo Bleu de Chanel: fresco, elegante y versátil. Para la oficina, reuniones y eventos casi todo el año."],
+  'club de nuit iconic extrait': [[75, 100, 80, 100], [95, 90],  ['eventos', 'oficina', 'citas'], "La versión extrait de Club de Nuit Iconic: los mismos cítricos, jengibre e incienso, más intensos y duraderos. Elegante para eventos, oficina y citas casi todo el año."],
+  'salvo elixir':                [[100, 45, 10, 95],  [35, 100], ['citas', 'fiestas', 'frio'],    "Pimienta negra, tabaco y piña con café e iris sobre vainilla y ámbar, inspirado en Sauvage Elixir: especiado, cálido y potente. Para noches frías, citas y fiestas."],
+  'momento liquid gold':         [[100, 50, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Mandarina y azafrán con rosa y haba tonka sobre caramelo, oud y maderas ambaradas: dulce, envolvente y muy duradero (extrait). Ideal para noches frescas, citas y fiestas."]
 };
 
 // Nombre del perfume → clave de WEAR_DATA
