@@ -134,8 +134,10 @@ const Pagination = {
 };
 
 // ─── Catálogo agrupado por marca ──────────────────────────────────────────────
-// En «Recomendados» los perfumes de una marca salen todos juntos (Dior, Dior,
-// Dior… y luego Valentino…), y las páginas se cortan en el cambio de marca:
+// En «Recomendados»: 1) los Populares (en «Todos», los de cada categoría:
+// árabe, diseñador, nicho, enteros); 2) el resto, con los perfumes de una marca
+// todos juntos (Dior, Dior, Dior… y luego Valentino…); 3) al final, todos los
+// agotados, sin importar la marca. Las páginas se cortan en el cambio de marca:
 // una página lleva hasta 16 perfumes para no partir una marca en dos. Solo
 // una marca con más de 16 perfumes ocupa más de una página (en partes parejas).
 const BRAND_ALIASES = { 'armaf odyssey': 'armaf' };   // misma casa, otro nombre
@@ -143,13 +145,13 @@ function brandKey(p) {
   const k = String(p?.brand || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   return BRAND_ALIASES[k] || k;
 }
-function brandPageBreaks(items, max = 16, min = 8) {
+function brandPageBreaks(items, keyOf = brandKey, max = 16, min = 8) {
   const starts = [0];
   let count = 0;
   for (let i = 0; i < items.length;) {
-    const key = brandKey(items[i]);
+    const key = keyOf(items[i]);
     let j = i;
-    while (j < items.length && brandKey(items[j]) === key) j++;
+    while (j < items.length && keyOf(items[j]) === key) j++;
     const size = j - i;
     if (size <= max) {
       // La marca no entra completa en esta página: empieza en la siguiente
@@ -378,23 +380,26 @@ function renderProducts() {
     };
     secondary = (a, b) => score(b) - score(a);
   }
-  // «Recomendados» sin búsqueda: agrupado por marca (A→Z). Dentro de cada
-  // marca, primero los disponibles y luego por nombre; las marcas sin nada
-  // disponible van al final.
+  // «Recomendados» sin búsqueda: Populares (por categoría) → resto agrupado
+  // por marca (A→Z) → todos los agotados al final (también por marca)
   const byBrand = Sort.mode === 'relevance' && !Filter.search;
+  const TYPE_ORDER = { arabe: 0, 'diseñador': 1, nicho: 2, entero: 3 };
+  const section = p => !purch(p) ? 2 : p.featured ? 0 : 1;   // 0 popular · 1 normal · 2 agotado
+  const groupOf = p => {
+    const sec = section(p);
+    return sec === 0 ? 'pop:' + p.type : (sec === 1 ? 'b:' : 'x:') + brandKey(p);
+  };
   if (byBrand) {
     const coll = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
-    const brandAvail = new Map();
-    allFiltered.forEach(p => { if (purch(p)) brandAvail.set(brandKey(p), true); });
     allFiltered.sort((a, b) => {
-      const ka = brandKey(a), kb = brandKey(b);
-      if (ka !== kb) {
-        const aa = brandAvail.has(ka), ab = brandAvail.has(kb);
-        if (aa !== ab) return aa ? -1 : 1;
-        return coll.compare(ka, kb);
+      const sa = section(a), sb = section(b);
+      if (sa !== sb) return sa - sb;
+      if (sa === 0) {
+        const ta = TYPE_ORDER[a.type] ?? 9, tb = TYPE_ORDER[b.type] ?? 9;
+        if (ta !== tb) return ta - tb;
       }
-      const aPurch = purch(a), bPurch = purch(b);
-      if (aPurch !== bPurch) return aPurch ? -1 : 1;
+      const ka = brandKey(a), kb = brandKey(b);
+      if (ka !== kb) return coll.compare(ka, kb);
       return coll.compare(a.name || '', b.name || '');
     });
   } else {
@@ -404,7 +409,7 @@ function renderProducts() {
       return secondary(a, b);
     });
   }
-  Pagination.breaks = byBrand ? brandPageBreaks(allFiltered) : null;
+  Pagination.breaks = byBrand ? brandPageBreaks(allFiltered, groupOf) : null;
   const totalPages  = Pagination.totalPages(allFiltered.length);
 
   // Corregir página si excede el total

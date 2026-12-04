@@ -150,7 +150,12 @@ const WEAR_DATA = {
   'mykonos dreamscape':          [[55, 100, 90, 80],  [100, 80], ['salidas', 'diario', 'citas'],  "Mango y ruibarbo con jengibre y un toque de praliné, alternativa a God of Fire: frutal, luminoso y llamativo. Ideal con clima cálido o templado."],
   'mykonos conquer':             [[95, 85, 45, 100],  [65, 100], ['citas', 'eventos', 'salidas'], "Cardamomo y jengibre con iris y azahar sobre ámbar: elegante, empolvado y cálido. Ideal con clima fresco, de tarde y de noche."],
   'mykonos reflection':          [[40, 100, 100, 65], [100, 60], ['oficina', 'diario', 'salidas'], "Pomelo, jengibre y mandarina sobre almizcle y ámbar, alternativa a LV Symphony: fresco y luminoso. Ideal de día en primavera y verano."],
-  'paladin':                     [[100, 55, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Vainilla y lavanda sobre vetiver, al estilo Born in Roma Intense: dulce, aromático y seductor. Para noches frescas, citas y fiestas."]
+  'paladin':                     [[100, 55, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Vainilla y lavanda sobre vetiver, al estilo Born in Roma Intense: dulce, aromático y seductor. Para noches frescas, citas y fiestas."],
+  'club de nuit iconic':         [[70, 100, 85, 95],  [100, 80], ['oficina', 'eventos', 'diario'], "Pomelo, limón y menta con jengibre sobre sándalo, incienso y ámbar, al estilo Bleu de Chanel: fresco, elegante y versátil. Para la oficina, reuniones y eventos casi todo el año."],
+  'club de nuit iconic extrait': [[75, 100, 80, 100], [95, 90],  ['eventos', 'oficina', 'citas'], "La versión extrait de Club de Nuit Iconic: los mismos cítricos, jengibre e incienso, más intensos y duraderos. Elegante para eventos, oficina y citas casi todo el año."],
+  'salvo elixir':                [[100, 45, 10, 95],  [35, 100], ['citas', 'fiestas', 'frio'],    "Pimienta negra, tabaco y piña con café e iris sobre vainilla y ámbar, inspirado en Sauvage Elixir: especiado, cálido y potente. Para noches frías, citas y fiestas."],
+  'khamrah mira':                [[100, 70, 25, 95],  [75, 100], ['citas', 'salidas', 'frio'],    "Grosella y mandarina con castaña, azahar y jazmín sobre vainilla y cacao: el Khamrah más suave, dulce y cremoso. Ideal con clima fresco, de tarde o de noche."],
+  'momento liquid gold':         [[100, 50, 15, 95],  [40, 100], ['citas', 'fiestas', 'frio'],    "Mandarina y azafrán con rosa y haba tonka sobre caramelo, oud y maderas ambaradas: dulce, envolvente y muy duradero (extrait). Ideal para noches frescas, citas y fiestas."]
 };
 
 // Nombre del perfume → clave de WEAR_DATA
